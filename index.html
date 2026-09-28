@@ -10,70 +10,125 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Money Controller</title>
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--text:#172033;--muted:#687386;--blue:#2563eb;--green:#16a34a;--yellow:#d97706;--red:#dc2626;--line:#e5e7eb}
+:root{--bg:#f4f6fa;--card:#fff;--text:#172033;--muted:#687386;--blue:#2563eb;--green:#16a34a;--yellow:#d97706;--red:#dc2626;--purple:#7c3aed;--line:#e5e7eb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:var(--text);padding-bottom:env(safe-area-inset-bottom)}
 .app{max-width:900px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 30px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}h1{font-size:25px;margin:0}.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px}.label{font-size:11px;color:var(--muted);font-weight:700}.value{font-size:22px;font-weight:800;margin-top:6px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}h1{font-size:25px;margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px}.label{font-size:11px;color:var(--muted);font-weight:800}.value{font-size:21px;font-weight:800;margin-top:6px}
+.card.safe{border:2px solid #dbeafe}.card.lock{border:2px solid #ede9fe}
 .quick{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px}.input{display:flex;gap:8px;margin-top:10px}.input input{min-width:0;flex:1;border:1px solid #cfd5df;border-radius:12px;padding:14px;font-size:16px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800}.primary{background:var(--blue);color:white}.ghost{background:#eaf0ff;color:#1d4ed8}
 h2{font-size:16px;margin:20px 0 10px}.budget{display:grid;gap:10px}.b{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}.bh{display:flex;justify-content:space-between;gap:8px}.bar{height:8px;background:#edf0f4;border-radius:20px;margin:10px 0;overflow:hidden}.fill{height:100%;border-radius:20px}.ok{background:var(--green)}.warn{background:var(--yellow)}.bad{background:var(--red)}
-.alert{padding:12px;border-radius:12px;margin:7px 0;font-size:13px}.aok{background:#effdf3;color:#166534}.awarn{background:#fff7ed;color:#9a3412}.abad{background:#fef2f2;color:#991b1b}
-.tx{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.row{display:grid;grid-template-columns:75px 1fr auto;gap:8px;padding:12px;border-bottom:1px solid var(--line);font-size:13px}.row:last-child{border-bottom:0}.amt{text-align:right;font-weight:800}.empty{text-align:center;padding:25px;color:var(--muted)}
-.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;z-index:5}.modal.open{display:flex}.sheet{background:white;width:100%;border-radius:20px 20px 0 0;padding:20px calc(18px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom))}.form{display:grid;gap:10px}.form label{font-size:13px;font-weight:700}.form input{width:100%;margin-top:5px;padding:12px;border:1px solid #ccd2dc;border-radius:10px;font-size:16px}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}
-.install{font-size:12px;color:var(--muted);margin-top:7px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.budget{grid-template-columns:1fr 1fr}.modal{align-items:center}.sheet{max-width:480px;border-radius:20px}}
+.alert{padding:12px;border-radius:12px;margin:7px 0;font-size:13px}.aok{background:#effdf3;color:#166534}.awarn{background:#fff7ed;color:#9a3412}.abad{background:#fef2f2;color:#991b1b}.ainfo{background:#eff6ff;color:#1e40af}.apurple{background:#f5f3ff;color:#5b21b6}
+.tx{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.row{display:grid;grid-template-columns:62px 1fr auto;gap:8px;padding:12px;border-bottom:1px solid var(--line);font-size:13px}.row:last-child{border-bottom:0}.amt{text-align:right;font-weight:800}.empty{text-align:center;padding:25px;color:var(--muted)}
+.sheetbg{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;z-index:5}.sheetbg.open{display:flex}.sheet{background:white;width:100%;border-radius:20px 20px 0 0;padding:20px calc(18px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}.form{display:grid;gap:10px}.form label{font-size:13px;font-weight:700}.form input{width:100%;margin-top:5px;padding:12px;border:1px solid #ccd2dc;border-radius:10px;font-size:16px}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}.hint{font-size:12px;color:var(--muted);line-height:1.45}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.budget{grid-template-columns:1fr 1fr}.sheetbg{align-items:center}.sheet{max-width:520px;border-radius:20px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div><h1>💰 Money Controller</h1><div class="muted">Personal finance • Rp2,75 juta/bulan</div></div><button class="btn ghost" onclick="openBalances()">Saldo</button></header>
+<header><div><h1>💰 Money Controller</h1><div class="muted">Sistem uang pribadi</div></div><button class="btn ghost" onclick="openSettings()">⚙️ Atur</button></header>
+
 <div class="grid">
 <div class="card"><div class="label">TOTAL UANG</div><div class="value" id="total">Rp0</div></div>
-<div class="card"><div class="label">SAFE TO SPEND</div><div class="value" id="safe">Rp0</div></div>
-<div class="card"><div class="label">CASH RESERVE</div><div class="value" id="reserve">Rp0</div></div>
+<div class="card safe"><div class="label">BOLEH DIPAKAI</div><div class="value" id="spendable">Rp0</div></div>
+<div class="card lock"><div class="label">JANGAN DISENTUH</div><div class="value" id="protected">Rp0</div></div>
 <div class="card"><div class="label">INVESTASI</div><div class="value" id="invest">Rp0</div></div>
 </div>
+
 <div class="quick">
 <b>⚡ Tambah transaksi</b>
-<div class="muted" style="margin-top:4px">Contoh: <b>kopi 20k bca</b> · <b>parkir 20 ribu bca</b></div>
+<div class="muted" style="margin-top:4px">Contoh: <b>kopi 20k bca</b> · <b>parkir 20 ribu bca</b> · <b>investasi 100k bibit</b></div>
 <div class="input"><input id="q" placeholder="Apa yang kamu keluarkan?" autocomplete="off"><button class="btn primary" onclick="add()">Tambah</button></div>
 <div id="msg"></div>
-<div class="install">Data tersimpan di perangkat/browser ini.</div>
 </div>
+
+<h2>🧭 Kondisi uang</h2><div id="status"></div>
 <h2>🚦 Budget bulan ini</h2><div class="budget" id="budgets"></div>
-<h2>🔔 Notifikasi</h2><div id="alerts"></div>
+<h2>🔔 Peringatan</h2><div id="alerts"></div>
 <h2>🧾 Transaksi terbaru</h2><div class="tx" id="tx"></div>
 </div>
-<div class="modal" id="modal"><div class="sheet">
-<h3>Saldo awal / saat ini</h3><div class="form">
-<label>BCA<input id="BCA" type="number"></label><label>Mandiri<input id="Mandiri" type="number"></label><label>Danamon<input id="Danamon" type="number"></label><label>Bibit<input id="Bibit" type="number"></label>
-</div><div class="actions"><button class="btn ghost" onclick="closeBalances()">Batal</button><button class="btn primary" onclick="saveBalances()">Simpan</button></div>
+
+<div class="sheetbg" id="modal"><div class="sheet">
+<h3>⚙️ Pengaturan</h3>
+<div class="form">
+<label>BCA<input id="BCA" type="number"></label>
+<label>Mandiri<input id="Mandiri" type="number"></label>
+<label>Danamon<input id="Danamon" type="number"></label>
+<label>Bibit<input id="Bibit" type="number"></label>
+<label>Uang yang dikunci / tidak boleh disentuh<input id="protectedInput" type="number"></label>
+<label>Target investasi bulan ini<input id="investTarget" type="number"></label>
+<label>Budget kantor + transport + makan<input id="bKantor" type="number"></label>
+<label>Budget personal + IQOS + ChatGPT<input id="bPersonal" type="number"></label>
+<label>Budget padel / leisure<input id="bLeisure" type="number"></label>
+<label>Budget motor / unexpected<input id="bMotor" type="number"></label>
+</div>
+<p class="hint">“Uang yang dikunci” bukan uang yang hilang. Ini angka yang aplikasi anggap tidak boleh dipakai untuk konsumsi. Dana ini bisa menjadi buffer dokter/vaksin anak/darurat.</p>
+<div class="actions"><button class="btn ghost" onclick="closeSettings()">Batal</button><button class="btn primary" onclick="saveSettings()">Simpan</button></div>
 </div></div>
+
 <script>
-const K='mmc_pwa_v2';
-const budgets={'Kantor + transport + makan':1200000,'Personal + Iqos + ChatGPT':500000,'Padel / leisure':200000,'Motor / unexpected':200000};
-let d=JSON.parse(localStorage.getItem(K)||'null')||{balances:{BCA:0,Mandiri:0,Danamon:0,Bibit:0},tx:[]};
-const rp=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const K='mmc_v3';
+let d=JSON.parse(localStorage.getItem(K)||'null')||{
+ balances:{BCA:0,Mandiri:0,Danamon:0,Bibit:0},
+ protected:1550000,
+ investTarget:300000,
+ budgets:{'Kantor + transport + makan':1200000,'Personal + IQOS + ChatGPT':500000,'Padel / leisure':200000,'Motor / unexpected':200000},
+ tx:[]
+};
+const rp=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Math.round(n));
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\s]/g,' ');
 function amount(s){let m=norm(s).match(/(\d+(?:[.,]\d+)?)\s*(jt|juta|rb|ribu|k)?/);if(!m)return 0;let n=parseFloat(m[1].replace(',','.'));let u=m[2]||'';if(/jt|juta/.test(u))n*=1e6;else if(/rb|ribu|k/.test(u))n*=1e3;return Math.round(n)}
 function account(s){let n=norm(s);return n.includes('mandiri')?'Mandiri':n.includes('danamon')?'Danamon':n.includes('bibit')?'Bibit':'BCA'}
-function category(s){let n=norm(s);if(/kopi|iqos|rokok|chatgpt|jajan/.test(n))return'Personal + Iqos + ChatGPT';if(/parkir|bensin|makan kantor|kantor|transport|grab|gojek|tol/.test(n))return'Kantor + transport + makan';if(/padel|raket|leisure|nongkrong/.test(n))return'Padel / leisure';if(/motor|service|servis|ban|oli|darurat/.test(n))return'Motor / unexpected';return'Personal + Iqos + ChatGPT'}
+function isInvestment(s){return /invest|reksadana|bibit/.test(norm(s))}
+function category(s){let n=norm(s);if(isInvestment(s))return'Investasi';if(/kopi|iqos|rokok|chatgpt|jajan/.test(n))return'Personal + IQOS + ChatGPT';if(/parkir|bensin|makan kantor|kantor|transport|grab|gojek|tol/.test(n))return'Kantor + transport + makan';if(/padel|raket|leisure|nongkrong/.test(n))return'Padel / leisure';if(/motor|service|servis|ban|oli|darurat/.test(n))return'Motor / unexpected';return'Personal + IQOS + ChatGPT'}
 function desc(s){return s.replace(/\b\d+(?:[.,]\d+)?\s*(jt|juta|rb|ribu|k)\b/ig,'').replace(/\b(bca|mandiri|danamon|bibit)\b/ig,'').trim()||'Pengeluaran'}
 function save(){localStorage.setItem(K,JSON.stringify(d));render()}
 function spent(c){let ym=new Date().toISOString().slice(0,7);return d.tx.filter(x=>x.cat===c&&x.date.slice(0,7)===ym).reduce((a,x)=>a+x.amount,0)}
-function add(){let s=document.getElementById('q').value.trim(),a=amount(s);if(!a){msg('Nominal belum terbaca. Contoh: kopi 20k bca','bad');return}let ac=account(s);if(d.balances[ac]<a){msg(`Saldo ${ac} tidak cukup (${rp(d.balances[ac])}).`,'bad');return}d.balances[ac]-=a;d.tx.unshift({date:new Date().toISOString(),account:ac,desc:desc(s),cat:category(s),amount:a});document.getElementById('q').value='';save();msg(`✓ ${rp(a)} dikurangi dari ${ac}.`,'ok')}
+function add(){
+ let s=document.getElementById('q').value.trim(),a=amount(s);if(!a){msg('Nominal belum terbaca. Contoh: kopi 20k bca','bad');return}
+ let ac=account(s);
+ if(d.balances[ac]<a){msg(`Saldo ${ac} tidak cukup (${rp(d.balances[ac])}).`,'bad');return}
+ if(isInvestment(s) && ac!=='Bibit'){msg('Untuk investasi, pindahkan uang ke Bibit terlebih dahulu atau catat dengan akun Bibit.','bad');return}
+ d.balances[ac]-=a;
+ if(isInvestment(s)) d.balances.Bibit+=a;
+ d.tx.unshift({date:new Date().toISOString(),account:ac,desc:desc(s),cat:category(s),amount:a});
+ document.getElementById('q').value='';save();msg(`✓ ${rp(a)} tercatat dari ${ac}.`,'ok')
+}
 function msg(t,k){document.getElementById('msg').innerHTML=`<div class="alert ${k==='bad'?'abad':'aok'}">${t}</div>`}
 function render(){
- let total=Object.values(d.balances).reduce((a,b)=>a+b,0),rem=Object.entries(budgets).reduce((a,[c,b])=>a+Math.max(0,b-spent(c)),0);
+ let total=Object.values(d.balances).reduce((a,b)=>a+b,0);
+ let liquid=total-d.balances.Bibit;
+ let protectedAmt=Math.min(d.protected,liquid);
+ let budgetRemaining=Object.entries(d.budgets).reduce((a,[c,b])=>a+Math.max(0,b-spent(c)),0);
+ let spendable=Math.min(Math.max(0,liquid-protectedAmt),budgetRemaining);
+ document.getElementById('total').textContent=rp(total);
+ document.getElementById('protected').textContent=rp(protectedAmt);
+ document.getElementById('invest').textContent=rp(d.balances.Bibit);
+ document.getElementById('spendable').textContent=rp(spendable);
+
+ let reserve= d.balances.Danamon;
  let today=new Date(),last=new Date(today.getFullYear(),today.getMonth()+1,0).getDate(),days=Math.max(1,last-today.getDate()+1);
- document.getElementById('total').textContent=rp(total);document.getElementById('reserve').textContent=rp(d.balances.Danamon);document.getElementById('invest').textContent=rp(d.balances.Bibit);document.getElementById('safe').textContent=rp(Math.floor(rem/days));
- document.getElementById('budgets').innerHTML=Object.entries(budgets).map(([c,b])=>{let x=spent(c),p=x/b,cl=p>=1?'bad':p>=.8?'warn':'ok';return `<div class="b"><div class="bh"><b>${c}</b><b>${p>=1?'🔴':p>=.8?'🟡':'🟢'}</b></div><div class="bar"><div class="fill ${cl}" style="width:${Math.min(100,p*100)}%"></div></div><div class="muted">${rp(x)} / ${rp(b)} · <b>${rp(Math.max(0,b-x))} sisa</b></div></div>`}).join('');
- let al=[];Object.entries(budgets).forEach(([c,b])=>{let x=spent(c),p=x/b;if(p>=1)al.push(`<div class="alert abad">🔴 <b>${c}</b> habis. Terpakai ${rp(x)} dari ${rp(b)}.</div>`);else if(p>=.8)al.push(`<div class="alert awarn">🟡 <b>${c}</b> menipis. Sisa ${rp(b-x)}.</div>`)});if(d.balances.Danamon<1500000)al.push(`<div class="alert awarn">🟡 Cash reserve Danamon di bawah Rp1,5 juta.</div>`);document.getElementById('alerts').innerHTML=al.join('')||'<div class="alert aok">🟢 Belum ada budget yang menipis.</div>';
- document.getElementById('tx').innerHTML=d.tx.slice(0,30).map(x=>`<div class="row"><div>${new Date(x.date).toLocaleDateString('id-ID')}</div><div><b>${x.desc}</b><br><span class="muted">${x.account} · ${x.cat}</span></div><div class="amt">-${rp(x.amount)}</div></div>`).join('')||'<div class="empty">Belum ada transaksi.</div>';
+ let daily=Math.floor(spendable/days);
+ let statusClass=spendable<=0?'abad':spendable<daily*3?'awarn':'aok';
+ document.getElementById('status').innerHTML=`<div class="alert ${statusClass}">
+<b>${spendable<=0?'🔴 Berhenti belanja non-wajib':spendable<daily*3?'🟡 Mulai hati-hati':'🟢 Kondisi terkendali'}</b><br>
+Boleh dipakai untuk konsumsi sampai akhir bulan: <b>${rp(spendable)}</b>.<br>
+Batas rata-rata mulai hari ini: <b>${rp(daily)}/hari</b> (${days} hari tersisa).
+</div>`;
+
+ document.getElementById('budgets').innerHTML=Object.entries(d.budgets).map(([c,b])=>{let x=spent(c),p=x/b,cl=p>=1?'bad':p>=.8?'warn':'ok';return `<div class="b"><div class="bh"><b>${c}</b><b>${p>=1?'🔴':p>=.8?'🟡':'🟢'}</b></div><div class="bar"><div class="fill ${cl}" style="width:${Math.min(100,p*100)}%"></div></div><div class="muted">${rp(x)} / ${rp(b)} · <b>${rp(Math.max(0,b-x))} sisa</b></div></div>`}).join('');
+
+ let al=[];
+ if(reserve<1500000)al.push(`<div class="alert awarn">🟡 Danamon di bawah batas aman Rp1,5 juta.</div>`);
+ if(protectedAmt>liquid)al.push(`<div class="alert abad">🔴 Dana terkunci lebih besar dari uang liquid.</div>`);
+ if(d.balances.Bibit<d.investTarget)al.push(`<div class="alert apurple">🟣 Target investasi bulan ini belum tercapai: ${rp(Math.max(0,d.investTarget-d.balances.Bibit))} lagi.</div>`);
+ Object.entries(d.budgets).forEach(([c,b])=>{let x=spent(c),p=x/b;if(p>=1)al.push(`<div class="alert abad">🔴 <b>${c}</b> habis.</div>`);else if(p>=.8)al.push(`<div class="alert awarn">🟡 <b>${c}</b> menipis. Sisa ${rp(b-x)}.</div>`)});
+ document.getElementById('alerts').innerHTML=al.join('')||'<div class="alert aok">🟢 Belum ada peringatan.</div>';
+ document.getElementById('tx').innerHTML=d.tx.slice(0,40).map(x=>`<div class="row"><div>${new Date(x.date).toLocaleDateString('id-ID')}</div><div><b>${x.desc}</b><br><span class="muted">${x.account} · ${x.cat}</span></div><div class="amt">-${rp(x.amount)}</div></div>`).join('')||'<div class="empty">Belum ada transaksi.</div>';
 }
-function openBalances(){document.getElementById('modal').classList.add('open');for(let a of ['BCA','Mandiri','Danamon','Bibit'])document.getElementById(a).value=d.balances[a]}
-function closeBalances(){document.getElementById('modal').classList.remove('open')}
-function saveBalances(){for(let a of ['BCA','Mandiri','Danamon','Bibit'])d.balances[a]=Number(document.getElementById(a).value)||0;save();closeBalances()}
-document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')add()});render();if(Object.values(d.balances).every(x=>x===0))setTimeout(openBalances,300);
+function openSettings(){document.getElementById('modal').classList.add('open');for(let a of ['BCA','Mandiri','Danamon','Bibit'])document.getElementById(a).value=d.balances[a];document.getElementById('protectedInput').value=d.protected;document.getElementById('investTarget').value=d.investTarget;document.getElementById('bKantor').value=d.budgets['Kantor + transport + makan'];document.getElementById('bPersonal').value=d.budgets['Personal + IQOS + ChatGPT'];document.getElementById('bLeisure').value=d.budgets['Padel / leisure'];document.getElementById('bMotor').value=d.budgets['Motor / unexpected']}
+function closeSettings(){document.getElementById('modal').classList.remove('open')}
+function saveSettings(){for(let a of ['BCA','Mandiri','Danamon','Bibit'])d.balances[a]=Number(document.getElementById(a).value)||0;d.protected=Number(document.getElementById('protectedInput').value)||0;d.investTarget=Number(document.getElementById('investTarget').value)||0;d.budgets['Kantor + transport + makan']=Number(document.getElementById('bKantor').value)||0;d.budgets['Personal + IQOS + ChatGPT']=Number(document.getElementById('bPersonal').value)||0;d.budgets['Padel / leisure']=Number(document.getElementById('bLeisure').value)||0;d.budgets['Motor / unexpected']=Number(document.getElementById('bMotor').value)||0;save();closeSettings()}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')add()});render();
 </script>
 </body></html>

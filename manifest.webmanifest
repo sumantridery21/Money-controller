@@ -1,5 +1,5 @@
 {
-  "name": "My Money Controller",
+  "name": "Money Controller",
   "short_name": "Money Controller",
   "start_url": ".",
   "display": "standalone",
