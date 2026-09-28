@@ -1,0 +1,9 @@
+{
+  "name": "My Money Controller",
+  "short_name": "Money Controller",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#2563eb",
+  "icons": []
+}
